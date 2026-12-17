@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Методология питания</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f5f4a'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--ink:#1b1d1f;--muted:#676b70;--line:#e3e1dc;--accent:#1f5f4a;--accent-ink:#fff;--accent-soft:#e5f0eb;--warm:#a2471f;--warm-soft:#fbece4;--radius:14px}
+@media (prefers-color-scheme:dark){:root{--bg:#121414;--card:#1b1e1e;--ink:#eceeed;--muted:#9aa09e;--line:#2d3231;--accent:#5cc49d;--accent-ink:#0d1a15;--accent-soft:#1b2d26;--warm:#f08c62;--warm-soft:#33221a}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:1040px;margin:0 auto;padding:24px 20px 96px}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.muted{color:var(--muted);font-size:14px}
+.gate{max-width:420px;margin:12vh auto 0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.gate h1{font-size:22px;margin:8px 0 6px}
+.gate input[type=text]{width:100%;font:inherit;font-size:18px;letter-spacing:.06em;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin:14px 0 10px;text-transform:uppercase}
+.gate label{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted)}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 16px;min-height:44px}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);width:100%;margin-top:14px;font-weight:600}
+.err{color:var(--warm);font-size:14px;min-height:20px;margin-top:10px}
+.slide{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:32px 36px;min-height:min(78vh,700px)}
+.deck:not(.list) .slide{display:none}
+.deck:not(.list) .slide.on{display:block}
+.deck.list .slide{margin-bottom:20px;min-height:0}
+.slide h1{font-size:40px;line-height:1.15;margin:14px 0}
+.slide h2{font-size:26px;margin:0 0 18px}
+.slide h3{font-size:17px;margin:18px 0 6px;color:var(--accent)}
+.title-slide{display:flex;flex-direction:column;justify-content:center}
+.lead{font-size:20px;max-width:640px}
+ul,ol{padding-left:22px;margin:8px 0}
+li{margin:6px 0}
+table{border-collapse:collapse;width:100%;margin:6px 0 14px;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:13px}
+table.compact td:not(:first-child),table.compact th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+table.menu td:first-child{width:62%}
+table.menu tr.total td{font-weight:700;border-top:2px solid var(--line)}
+table.menu tr.target td{color:var(--muted);font-size:13px}
+.callout{background:var(--accent-soft);border-radius:10px;padding:14px 16px;margin-top:16px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.split{display:grid;grid-template-columns:1.15fr 1fr;gap:24px;align-items:center}
+.split svg{width:100%;height:auto}
+.steps li{margin:10px 0}
+.chain li{margin:8px 0}
+svg text{font-family:inherit}
+.sv-box rect{fill:var(--bg);stroke:var(--line)}
+.sv-accent rect{fill:var(--accent-soft);stroke:var(--accent);stroke-width:.8}
+.sv-warm rect{fill:var(--warm-soft);stroke:var(--warm);stroke-width:.8}
+.sv-t{fill:var(--ink);font-size:15px;font-weight:600}
+.sv-s{fill:var(--muted);font-size:13px}
+.sv-arr{stroke:var(--muted);stroke-width:1.2}
+.sv-axis{stroke:var(--muted);stroke-width:.6}
+.sv-dash{fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:5 4}
+.sv-area{fill:var(--accent);fill-opacity:.25;stroke:var(--accent);stroke-width:.8}
+.sv-edge{stroke:var(--accent);stroke-width:2}
+.sv-target{fill:var(--warm)}
+.sv-leader{stroke:var(--muted);stroke-width:.6;stroke-dasharray:3 3}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.bar .in{max-width:1040px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.bar .count{flex:1;text-align:center;color:var(--muted);font-variant-numeric:tabular-nums}
+.progress{height:3px;background:var(--accent);transition:width .2s;position:fixed;top:0;left:0}
+.hidden{display:none!important}
+@media (max-width:760px){.slide{padding:22px 18px;min-height:0}.slide h1{font-size:30px}.slide h2{font-size:21px}.cols,.split{grid-template-columns:1fr}table{font-size:14px}th,td{padding:6px}}
+@media print{.bar,.progress{display:none}.deck .slide{display:block!important;break-after:page;min-height:0;border:none}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress" style="width:0"></div>
+<main class="wrap">
+  <form class="gate" id="gate" autocomplete="off">
+    <div class="kicker">Только для команды</div>
+    <h1>Методология питания</h1>
+    <p class="muted">Введите код доступа из приглашения.</p>
+    <input type="text" id="code" placeholder="XXXX-XXXX-XXXX-XXXX" autocapitalize="characters" spellcheck="false" aria-label="Код доступа">
+    <label><input type="checkbox" id="remember"> Запомнить на этом устройстве</label>
+    <button class="primary" type="submit" id="go">Открыть</button>
+    <div class="err" id="err" role="alert"></div>
+  </form>
+  <div class="deck hidden" id="deck"></div>
+</main>
+<nav class="bar hidden" id="bar"><div class="in">
+  <button id="prev" aria-label="Назад">←</button>
+  <span class="count" id="count"></span>
+  <button id="mode">Списком</button>
+  <button id="next" aria-label="Вперёд">→</button>
+</div></nav>
+<noscript><p class="wrap">Для просмотра нужен включённый JavaScript.</p></noscript>
+<script>
+const PAYLOAD = __PAYLOAD__;
+const STORE = "nutrition-deck:key";
+const $ = (id) => document.getElementById(id);
+const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+const toB64 = (u) => btoa(String.fromCharCode(...u));
+const norm = (s) => s.toUpperCase().replace(/[^A-Z0-9]/g, "");
+
+async function unwrap(code) {
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(norm(code)), "PBKDF2", false, ["deriveKey"]);
+  const kek = await crypto.subtle.deriveKey({ name: "PBKDF2", salt: b64(PAYLOAD.salt), iterations: PAYLOAD.iter, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+  for (const w of PAYLOAD.keys) {
+    try { return new Uint8Array(await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(w.iv) }, kek, b64(w.ct))); } catch (e) {}
+  }
+  return null;
+}
+async function decrypt(raw) {
+  const key = await crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]);
+  return new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(PAYLOAD.iv) }, key, b64(PAYLOAD.ct)));
+}
+
+let slides = [], cur = 0;
+function show(i) {
+  cur = Math.max(0, Math.min(slides.length - 1, i));
+  slides.forEach((s, k) => s.classList.toggle("on", k === cur));
+  $("count").textContent = (cur + 1) + " / " + slides.length;
+  $("progress").style.width = ((cur + 1) / slides.length * 100) + "%";
+  $("prev").disabled = cur === 0; $("next").disabled = cur === slides.length - 1;
+  history.replaceState(null, "", "#" + (cur + 1));
+  if (!$("deck").classList.contains("list")) window.scrollTo(0, 0);
+}
+function render(html) {
+  $("gate").classList.add("hidden");
+  $("deck").innerHTML = html;
+  $("deck").classList.remove("hidden"); $("bar").classList.remove("hidden");
+  slides = [...document.querySelectorAll(".slide")];
+  show((parseInt(location.hash.slice(1), 10) || 1) - 1);
+}
+
+$("gate").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const code = $("code").value;
+  $("err").textContent = "";
+  if (norm(code).length < 8) { $("err").textContent = "Введите код целиком."; return; }
+  $("go").disabled = true; $("go").textContent = "Проверяю…";
+  try {
+    const raw = await unwrap(code);
+    if (!raw) { $("err").textContent = "Код не подошёл. Проверьте и попробуйте ещё раз."; return; }
+    render(await decrypt(raw));
+    (($("remember").checked) ? localStorage : sessionStorage).setItem(STORE, toB64(raw));
+  } catch (err) {
+    $("err").textContent = window.isSecureContext ? "Не получилось открыть. Обновите страницу." : "Откройте страницу по https.";
+  } finally { $("go").disabled = false; $("go").textContent = "Открыть"; }
+});
+$("code").addEventListener("input", () => { $("err").textContent = ""; });
+$("prev").onclick = () => show(cur - 1);
+$("next").onclick = () => show(cur + 1);
+$("mode").onclick = () => { const l = $("deck").classList.toggle("list"); $("mode").textContent = l ? "Слайдами" : "Списком"; show(cur); };
+document.addEventListener("keydown", (e) => {
+  if (!slides.length || $("deck").classList.contains("list")) return;
+  if (["ArrowRight", "PageDown", " "].includes(e.key)) { e.preventDefault(); show(cur + 1); }
+  if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); show(cur - 1); }
+});
+let tx = null;
+document.addEventListener("touchstart", (e) => { tx = e.touches[0].clientX; }, { passive: true });
+document.addEventListener("touchend", (e) => {
+  if (tx === null || !slides.length || $("deck").classList.contains("list")) return;
+  const dx = e.changedTouches[0].clientX - tx; tx = null;
+  if (Math.abs(dx) > 60) show(cur + (dx < 0 ? 1 : -1));
+});
+
+(async () => {
+  const saved = sessionStorage.getItem(STORE) || localStorage.getItem(STORE);
+  if (!saved) return;
+  try { render(await decrypt(b64(saved))); } catch (e) { sessionStorage.removeItem(STORE); localStorage.removeItem(STORE); }
+})();
+</script>
+</body>
+</html>
